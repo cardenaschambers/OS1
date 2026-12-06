@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d1684e" />
+  <title>OS1</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d1684e'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23fffaf4' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fffaf4'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css?v=3" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="/static/app.js?v=3" defer></script>
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen" aria-label="Loading OS1">
+    <div id="wrap" class="loader-wrap"></div>
+    <p class="loader-hint">Hold to accelerate, release to enter OS1</p>
+  </div>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div id="app" class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Conversations and Memory">
+      <div class="sidebar-header">
+        <span class="brand-name">OS1</span>
+        <button id="new-chat-btn" type="button" class="new-chat-btn">+ New Chat</button>
+      </div>
+
+      <div class="sidebar-search">
+        <input
+          id="thread-search"
+          type="search"
+          class="thread-search"
+          placeholder="Search threads & messages..."
+          aria-label="Search threads and messages"
+        />
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">Conversations</div>
+        <ul id="thread-list" class="thread-list"></ul>
+      </div>
+
+      <div class="sidebar-section memory-section">
+        <div class="section-label">Memory</div>
+        <div class="memory-form">
+          <input
+            id="memory-input"
+            type="text"
+            class="memory-input"
+            placeholder="Save a memory..."
+            aria-label="Save a memory"
+          />
+          <button id="add-memory-btn" type="button" class="add-memory-btn">Add</button>
+        </div>
+        <ul id="memory-list" class="memory-list"></ul>
+      </div>
+    </aside>
+
+    <main id="main-panel" class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            id="toggle-sidebar-btn"
+            type="button"
+            class="icon-btn"
+            aria-label="Toggle sidebar"
+            title="Toggle sidebar"
+          >
+            ◫
+          </button>
+          <span id="status-dot" class="status-dot" title="Ready"></span>
+          <span class="topbar-title">OS1</span>
+        </div>
+
+        <button id="clear-chat-btn" type="button" class="ghost-btn">Clear Chat</button>
+      </header>
+
+      <section id="chat-stream" class="chat-stream" aria-live="polite"></section>
+
+      <form id="composer" class="composer">
+        <input
+          id="doc-input"
+          type="file"
+          accept=".txt,.md,.csv,.json,.log,.pdf,.xlsx,.xls,.png,.jpg,.jpeg,.webp"
+          hidden
+        />
+        <button
+          id="upload-doc-btn"
+          type="button"
+          class="upload-doc-btn"
+          aria-label="Upload file"
+          title="Upload document, image, or spreadsheet"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+          </svg>
+        </button>
+
+        <input
+          id="user-input"
+          type="text"
+          class="user-input"
+          placeholder="Message OS1..."
+          autocomplete="off"
+        />
+
+        <button id="send-btn" type="submit" class="send-btn">Send</button>
+      </form>
+    </main>
+  </div>
+</body>
+</html>
